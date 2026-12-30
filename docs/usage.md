@@ -2,14 +2,15 @@
 
 ## Requirements
 
-- Windows OS
+- Windows OS (for the WinForms GUI)
 - .NET 10 SDK
 
-## Build & Run
+## Build, Run & Test
 
 ```bash
 dotnet build
 dotnet run
+dotnet run --project tests/CalculatorEngineTests
 ```
 
 ## Keyboard Shortcuts
@@ -17,15 +18,21 @@ dotnet run
 | Key | Action |
 | --- | --- |
 | `0`–`9` | Number input |
-| `+` `-` `*` `/` | Basic operations |
-| `.` | Decimal point |
-| `=` or `Enter` | Calculate result |
+| `+` `-` `*` `/` `^` | Operators (`^` = `xʸ`) |
+| `.` or `,` | Decimal point |
+| `=` or `Enter` | Calculate (repeat `=` to re-apply last op) |
 | `Esc` | Clear all (`C`) |
-| `Backspace` / `Delete` | Clear entry (`CE`) |
+| `Delete` | Clear entry (`CE`) |
+| `Backspace` | Delete last digit (`⌫`) |
 | `%` | Percentage |
+| `p` | π |
+| `e` | Euler's number (`e`) |
+| `!` | Factorial (`n!`) |
 
 ## Structure
 
-- `Form1.cs` — Calculator logic and UI setup
-- `Form1.Designer.cs` — Windows Forms designer layout
-- `Program.cs` — Entry point
+- `CalculatorEngine.cs` — Pure, culture-invariant calculation engine and state machine
+- `Form1.cs` — Dark-theme WinForms UI and keyboard routing
+- `Form1.Designer.cs` — Designer boilerplate
+- `Program.cs` — Application entry point
+- `tests/CalculatorEngineTests/` — Stress and edge-case test runner
